@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>VR Tester</title>
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+  </head>
+  <body>
+    <script>
+      AFRAME.registerComponent('pistol', {
+        init: function () {
+          this.el.addEventListener('triggerdown', (evt) => {
+            const raycaster = this.el.components.raycaster;
+            const intersection = raycaster.getIntersection(document.querySelector('.target'));
+            if (intersection) {
+              const target = intersection.object.el;
+              target.setAttribute('color', 'yellow');
+              setTimeout(() => target.setAttribute('color', '#FF4444'), 200);
+            }
+          });
+        }
+      });
+    </script>
+    <a-scene>
+      <a-sky color="#87CEEB"></a-sky>
+      <a-plane position="0 0 -4" rotation="-90 0 0" width="100" height="100" color="#7BC8A4"></a-plane>
+      
+      <a-box class="target" position="0 1.5 -5" color="#FF4444"></a-box>
+
+      <a-entity id="rig">
+        <a-camera position="0 1.6 0"></a-camera>
+        <a-entity oculus-touch-controls="hand: right" 
+                  raycaster="objects: .target; showLine: true" 
+                  line="color: red" pistol></a-entity>
+        <a-entity oculus-touch-controls="hand: left"></a-entity>
+      </a-entity>
+    </a-scene>
+  </body>
+</html>
